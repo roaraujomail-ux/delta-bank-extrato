@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extrato bancário - Delta Bank</title>
+
+  <!-- Tailwind CSS via CDN (precisa de internet ao abrir o arquivo) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen">
+
+  <div class="flex min-h-screen flex-col md:flex-row">
+
+    <!-- Controle do menu no mobile (sem JavaScript) -->
+    <input type="checkbox" id="menu-toggle" class="peer hidden">
+
+    <!-- Barra superior (somente mobile) -->
+    <header class="fundo-menu flex items-center justify-between px-4 py-3 md:hidden">
+      <img src="img/logo-delta-bank.png" alt="Delta Bank" class="h-12">
+      <label for="menu-toggle" class="cursor-pointer rounded-md border border-slate-800 px-3 py-2 text-sm font-bold" aria-label="Abrir menu">
+        ☰ Menu
+      </label>
+    </header>
+
+    <!-- Fundo escuro atrás do menu aberto (mobile) -->
+    <label for="menu-toggle" class="fixed inset-0 z-30 hidden bg-black/40 peer-checked:block md:!hidden" aria-label="Fechar menu"></label>
+
+    <!-- Menu lateral -->
+    <aside class="fundo-menu fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col justify-between overflow-y-auto px-4 py-6 transition-transform peer-checked:translate-x-0 md:static md:w-56 md:shrink-0 md:translate-x-0">
+      <div>
+        <img src="img/logo-delta-bank.png" alt="Delta Bank" class="mx-auto mb-6 hidden h-[110px] object-contain md:block">
+        <nav aria-label="Menu principal">
+          <ul class="space-y-3 text-sm">
+            <li>🏠 Início</li>
+            <li>💵 Conta Corrente</li>
+            <li class="menu-ativo">📊 Extrato completo</li>
+            <li>💳 Meus cartões</li>
+            <li>💰 Empréstimos</li>
+            <li>🎯 Metas</li>
+            <li>🛡️ Seguro e proteção</li>
+            <li>📈 Investimentos</li>
+            <li>🌐 Open finance</li>
+          </ul>
+        </nav>
+      </div>
+      <ul class="mt-10 space-y-3 text-sm">
+        <li>💬 FAQs</li>
+        <li>🙋 Ajuda e suporte</li>
+        <li>⚙️ Configurações</li>
+      </ul>
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="fundo-pagina flex-1 px-3 py-5 sm:px-6 md:px-8 md:py-8">
+
+      <h1 class="mb-4 text-xl font-extrabold text-slate-900 md:text-2xl">Extrato bancário</h1>
+
+      <!-- Filtros -->
+      <form class="painel-filtros mb-5 flex flex-col gap-3 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between" action="#" onsubmit="return false">
+        <label class="flex flex-col text-sm font-bold sm:flex-row sm:items-center sm:gap-2">
+          Data
+          <input type="date" class="campo-filtro mt-1 sm:mt-0">
+        </label>
+        <label class="flex flex-col text-sm font-bold sm:flex-row sm:items-center sm:gap-2">
+          Tipo
+          <select class="campo-filtro mt-1 sm:mt-0">
+            <option>Todos</option>
+            <option>Entradas</option>
+            <option>Saídas</option>
+          </select>
+        </label>
+        <button type="submit" class="campo-filtro w-full sm:w-auto">Buscar</button>
+      </form>
+
+      <!-- Tabela do extrato -->
+      <section class="painel-extrato rounded-xl px-2 py-4 sm:px-6" aria-label="Lista de transações">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="cabecalho-tabela text-sm">
+              <tr>
+                <th class="px-2 py-3">Data</th>
+                <th class="px-2 py-3">Descrição</th>
+                <th class="hidden px-2 py-3 sm:table-cell">Categoria</th>
+                <th class="px-2 py-3 text-right">Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">13/10/2026</td>
+                <td class="px-2 py-2.5">SUPERMERCADO ALFA<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">ALIMENTAÇÃO</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">ALIMENTAÇÃO</td>
+                <td class="valor-saida px-2 py-2.5 text-right whitespace-nowrap">- R$128,74</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">05/10/2026</td>
+                <td class="px-2 py-2.5">SALÁRIO<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">RENDA</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">RENDA</td>
+                <td class="valor-entrada px-2 py-2.5 text-right whitespace-nowrap">+ R$9.239,85</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">02/10/2026</td>
+                <td class="px-2 py-2.5">SAÚDE ANIMAL<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">PET SHOP</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">PET SHOP</td>
+                <td class="valor-saida px-2 py-2.5 text-right whitespace-nowrap">- R$80,00</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">02/10/2026</td>
+                <td class="px-2 py-2.5">POSTO DE COMBUSTÍVEL BETA<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">TRANSPORTE</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">TRANSPORTE</td>
+                <td class="valor-saida px-2 py-2.5 text-right whitespace-nowrap">- R$150,00</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">01/10/2026</td>
+                <td class="px-2 py-2.5">PIX RECEBIDO - MARIA DA SILVA<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">TRANSFERÊNCIA</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">TRANSFERÊNCIA</td>
+                <td class="valor-entrada px-2 py-2.5 text-right whitespace-nowrap">+ R$250,00</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">28/09/2026</td>
+                <td class="px-2 py-2.5">NETFLIX<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">ENTRETENIMENTO</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">ENTRETENIMENTO</td>
+                <td class="valor-saida px-2 py-2.5 text-right whitespace-nowrap">- R$59,90</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">26/09/2026</td>
+                <td class="px-2 py-2.5">COMPRA AMAZON<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">E-COMMERCE</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">E-COMMERCE</td>
+                <td class="valor-saida px-2 py-2.5 text-right whitespace-nowrap">- R$280,00</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">20/09/2026</td>
+                <td class="px-2 py-2.5">JUROS CDB<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">INVESTIMENTOS</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">INVESTIMENTOS</td>
+                <td class="valor-entrada px-2 py-2.5 text-right whitespace-nowrap">+ R$17,41</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">20/09/2026</td>
+                <td class="px-2 py-2.5">SUPERMERCADO ALFA<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">ALIMENTAÇÃO</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">ALIMENTAÇÃO</td>
+                <td class="valor-saida px-2 py-2.5 text-right whitespace-nowrap">- R$371,97</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">20/09/2026</td>
+                <td class="px-2 py-2.5">ADIANTAMENTO DE SALÁRIO<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">RENDA</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">RENDA</td>
+                <td class="valor-entrada px-2 py-2.5 text-right whitespace-nowrap">+ R$1.989,73</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">18/09/2026</td>
+                <td class="px-2 py-2.5">COMBUSTÍVEIS BETA<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">TRANSPORTE</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">TRANSPORTE</td>
+                <td class="valor-saida px-2 py-2.5 text-right whitespace-nowrap">- R$100,00</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">16/09/2026</td>
+                <td class="px-2 py-2.5">CASHBACK DELTA BANK<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">BÔNUS</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">BÔNUS</td>
+                <td class="valor-entrada px-2 py-2.5 text-right whitespace-nowrap">+ R$9,90</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">16/09/2026</td>
+                <td class="px-2 py-2.5">CARTÃO DELTA ULTRA VISA<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">FATURA</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">FATURA</td>
+                <td class="valor-saida px-2 py-2.5 text-right whitespace-nowrap">- R$2.485,64</td>
+              </tr>
+              <tr class="linha-extrato">
+                <td class="px-2 py-2.5">15/09/2026</td>
+                <td class="px-2 py-2.5">PIX RECEBIDO - JOSÉ PEREIRA<span class="block text-[11px] font-semibold text-slate-700 sm:hidden">TRANSFERÊNCIA</span></td>
+                <td class="hidden px-2 py-2.5 sm:table-cell">TRANSFERÊNCIA</td>
+                <td class="valor-entrada px-2 py-2.5 text-right whitespace-nowrap">+ R$720,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-4 text-center text-xs font-extrabold">VER MAIS</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Botão Delta Chat -->
+  <a href="#" class="botao-chat fixed bottom-4 right-4 flex h-16 w-16 items-center justify-center rounded-2xl text-center text-[10px] font-extrabold leading-tight text-white" aria-label="Abrir Delta Chat">
+    DELTA<br>CHAT
+  </a>
+
+</body>
+</html>
